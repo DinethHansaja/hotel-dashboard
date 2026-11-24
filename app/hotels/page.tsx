@@ -1,4 +1,6 @@
-import { supabase } from "@/lib/supabase";
+import type { Metadata } from "next";
+import Image from "next/image";
+import { getHotelsListing } from "@/lib/queries";
 import Link from "next/link";
 import {
   Star,
@@ -9,31 +11,21 @@ import {
 import SaveHotelButton from "@/components/hotels/SaveHotelButton";
 import RetryHotelsButton from "@/components/hotels/RetryHotelsButton";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
-import { toExternalUrl } from "@/lib/commercialData";
+import { toExternalUrl, toImageSrc } from "@/lib/commercialData";
 
-// Render live property records at request time instead of caching build-time data.
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
+
+export const metadata: Metadata = {
+  title: "Hotels | Colombo Dining & Events Guide",
+  description: "Explore hotels, restaurants and buffet dining experiences across Colombo.",
+};
 
 export default async function HotelsPage() {
-  // Fetch only the columns required by the hotel listing page.
-  // This reduces the amount of data transferred from Supabase.
-  const { data: hotels, error } = await supabase
-    .from("hotels")
-    .select(`
-      hotel_id,
-      hotel_name,
-      restaurant_name,
-      image_url,
-      Rating,
-      google_review_url,
-      address,
-      location
-    `)
-    .order("hotel_id");
+  const { hotels, error } = await getHotelsListing();
 
   // Handle Supabase errors
   if (error) {
-    console.error("Unable to load hotel listings:", error.message);
+    console.error("Unable to load hotel listings:", error);
 
     return (
       <main className="min-h-screen bg-slate-50 px-6 py-8">
@@ -100,13 +92,13 @@ export default async function HotelsPage() {
                     HOTEL IMAGE
                 ========================== */}
                 <div className="relative h-56 w-full overflow-hidden bg-slate-100">
-                  {hotel.image_url ? (
-                    <img
-                      src={hotel.image_url}
+                  {toImageSrc(hotel.image_url) ? (
+                    <Image
+                      src={toImageSrc(hotel.image_url)!}
                       alt={hotel.hotel_name}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
+                      className="object-cover transition duration-300 group-hover:scale-105"
                     />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center text-sm text-slate-400">

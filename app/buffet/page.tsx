@@ -1,8 +1,16 @@
-import { supabase } from "@/lib/supabase";
+import type { Metadata } from "next";
+import { getBuffetPageData } from "@/lib/queries";
 
 import BuffetFilters from "@/components/buffet/BuffetFilters";
 import BuffetGrid from "@/components/buffet/BuffetGrid";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
+
+export const revalidate = 300;
+
+export const metadata: Metadata = {
+  title: "Buffet Guide | Colombo Dining & Events Guide",
+  description: "Compare hotel buffet prices, meal times, cuisines and guest reviews across Colombo.",
+};
 
 type BuffetPageProps = {
   searchParams: Promise<{
@@ -87,23 +95,17 @@ export default async function BuffetPage({
   const availabilityFilter =
     params.availability || "all";
 
-  // ==================================================
-  // 2. GET HOTELS
-  // ==================================================
-
   const {
-    data: hotels,
-    error: hotelError,
-  } = await supabase
-    .from("hotels")
-    .select("*")
-    .order("hotel_id");
+    hotels,
+    hotelError,
+    schedules,
+    scheduleError,
+    reviews,
+    reviewError,
+  } = await getBuffetPageData();
 
   if (hotelError) {
-    console.error(
-      "Unable to load hotels:",
-      hotelError.message
-    );
+    console.error("Unable to load hotels:", hotelError);
 
     return (
       <main className="min-h-screen bg-slate-50 p-8 text-slate-900">
@@ -114,7 +116,7 @@ export default async function BuffetPage({
             </h2>
 
             <p className="mt-2 text-sm">
-              {hotelError.message}
+              {hotelError}
             </p>
           </div>
         </div>
@@ -122,68 +124,8 @@ export default async function BuffetPage({
     );
   }
 
-  // ==================================================
-  // 3. HOTEL IDS
-  // ==================================================
-
-  const hotelIds =
-    hotels?.map((hotel) => hotel.hotel_id) ?? [];
-
-  // ==================================================
-  // 4. GET BUFFET SCHEDULES
-  // ==================================================
-
-  const schedulesRequest =
-    hotelIds.length > 0
-      ? supabase
-          .from("buffet_schedules")
-          .select(`
-            schedule_id,
-            hotel_id,
-            price_lkr,
-            buffet_time,
-            meal_type
-          `)
-          .in("hotel_id", hotelIds)
-          .order("schedule_id")
-      : {
-          data: [],
-          error: null,
-        };
-
-  // Schedules and reviews are independent once the hotel IDs are known.
-  const reviewsRequest =
-    hotelIds.length > 0
-      ? supabase
-          .from("reviews")
-          .select(`
-            hotel_id,
-            rating,
-            review_text,
-            guest_name,
-            visit_date,
-            created_at
-          `)
-          .in("hotel_id", hotelIds)
-          .order("visit_date", {
-            ascending: false,
-            nullsFirst: false,
-          })
-      : {
-          data: [],
-          error: null,
-        };
-
-  const [
-    { data: schedules, error: scheduleError },
-    { data: reviews, error: reviewError },
-  ] = await Promise.all([schedulesRequest, reviewsRequest]);
-
   if (scheduleError) {
-    console.error(
-      "Unable to load buffet schedules:",
-      scheduleError.message
-    );
+    console.error("Unable to load buffet schedules:", scheduleError);
 
     return (
       <main className="min-h-screen bg-slate-50 p-8 text-slate-900">
@@ -194,7 +136,7 @@ export default async function BuffetPage({
             </h2>
 
             <p className="mt-2 text-sm">
-              {scheduleError.message}
+              {scheduleError}
             </p>
           </div>
         </div>
@@ -202,17 +144,8 @@ export default async function BuffetPage({
     );
   }
 
-  // ==================================================
-  // 5. HANDLE COMMUNITY REVIEWS
-  // ==================================================
-
-  // Reviews should not stop the page
-  // from loading if there is a problem.
   if (reviewError) {
-    console.error(
-      "Unable to load community reviews:",
-      reviewError.message
-    );
+    console.error("Unable to load community reviews:", reviewError);
   }
 
   // ==================================================

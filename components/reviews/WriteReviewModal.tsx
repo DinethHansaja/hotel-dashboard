@@ -19,12 +19,14 @@ type WriteReviewModalProps = {
   isOpen: boolean;
   onClose: () => void;
   onReviewSubmitted?: () => void;
+  initialHotels?: Hotel[];
 };
 
 export default function WriteReviewModal({
   isOpen,
   onClose,
   onReviewSubmitted,
+  initialHotels,
 }: WriteReviewModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -58,6 +60,11 @@ export default function WriteReviewModal({
   useEffect(() => {
     if (!isOpen) return;
 
+    if (initialHotels && initialHotels.length > 0) {
+      setHotels(initialHotels);
+      return;
+    }
+
     async function loadHotels() {
       setLoadingHotels(true);
       setErrorMessage("");
@@ -83,7 +90,7 @@ export default function WriteReviewModal({
     }
 
     loadHotels();
-  }, [isOpen]);
+  }, [isOpen, initialHotels]);
 
   // --------------------------------------------------
   // RESET FORM

@@ -1,8 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo, useState } from "react";
 import {
   ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
   Clock3,
   Coffee,
   Globe,
@@ -15,7 +18,7 @@ import {
 import BusinessMap from "@/components/directory/BusinessMap";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import type { DirectoryBusiness } from "@/types/database";
-import { formatDataDate, toExternalUrl } from "@/lib/commercialData";
+import { formatDataDate, toExternalUrl, toImageSrc } from "@/lib/commercialData";
 
 export type { DirectoryBusiness };
 
@@ -69,13 +72,13 @@ function BusinessCard({
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-xl">
       <div className="relative aspect-[16/9] shrink-0 overflow-hidden bg-slate-100">
-        {business.imageUrl ? (
-          <img
-            src={business.imageUrl}
+        {toImageSrc(business.imageUrl) ? (
+          <Image
+            src={toImageSrc(business.imageUrl)!}
             alt={`${business.name} ${kind}`}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+            className="object-cover transition duration-500 group-hover:scale-105"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200">
@@ -209,6 +212,8 @@ export default function BusinessDirectory({
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [sort, setSort] = useState("popular");
   const [selectedBusinessId, setSelectedBusinessId] = useState<string | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const ITEMS_PER_PAGE = 18;
 
   const title = kind === "cafe" ? "Cafés" : "Restaurants";
   const singular = kind === "cafe" ? "café" : "restaurant";
@@ -285,6 +290,24 @@ export default function BusinessDirectory({
     filteredBusinesses.find((business) => business.id === selectedBusinessId) ??
     filteredBusinesses[0] ??
     null;
+
+  const totalPages = Math.max(1, Math.ceil(filteredBusinesses.length / ITEMS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedBusinesses = useMemo(() => {
+    const start = (safePage - 1) * ITEMS_PER_PAGE;
+    return filteredBusinesses.slice(start, start + ITEMS_PER_PAGE);
+  }, [filteredBusinesses, safePage]);
+
+  const goToPage = (page: number) => {
+    if (page < 1 || page > totalPages) return;
+    setCurrentPage(page);
+    const scrollContainer = document.getElementById("main-content");
+    if (scrollContainer) {
+      scrollContainer.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
@@ -469,7 +492,7 @@ export default function BusinessDirectory({
             </p>
 
             <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {filteredBusinesses.map((business) => {
+              {paginatedBusinesses.map((business) => {
                 const mapUrl = getMapUrl(business);
 
                 return (
@@ -482,6 +505,32 @@ export default function BusinessDirectory({
                 );
               })}
             </div>
+
+            {totalPages > 1 && (
+              <div className="mt-8 flex items-center justify-center gap-2">
+                <button
+                  type="button"
+                  disabled={safePage === 1}
+                  onClick={() => goToPage(safePage - 1)}
+                  className="flex h-10 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-600 transition hover:border-[#c79a45] hover:text-[#8b682b] disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                  Previous
+                </button>
+                <span className="px-3 text-sm text-slate-600">
+                  Page <strong className="text-slate-900">{safePage}</strong> of {totalPages}
+                </span>
+                <button
+                  type="button"
+                  disabled={safePage === totalPages}
+                  onClick={() => goToPage(safePage + 1)}
+                  className="flex h-10 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-600 transition hover:border-[#c79a45] hover:text-[#8b682b] disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  Next
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+            )}
           </>
         )}
       </div>

@@ -1,11 +1,15 @@
-import { supabase } from "@/lib/supabase";
+import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 
+import { getHotelDetails } from "@/lib/queries";
 import FavoriteDishForm from "@/components/hotels/FavoriteDishForm";
 import SaveHotelButton from "@/components/hotels/SaveHotelButton";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import type { FavoriteDish } from "@/types/database";
-import { formatDataDate, toExternalUrl } from "@/lib/commercialData";
+import { formatDataDate, toExternalUrl, toImageSrc } from "@/lib/commercialData";
+
+export const revalidate = 300;
 
 import {
   Star,
@@ -27,6 +31,26 @@ type HotelPageProps = {
 
 
 
+export async function generateMetadata({
+  params,
+}: HotelPageProps): Promise<Metadata> {
+  const { id } = await params;
+  const hotelId = Number(id);
+  if (Number.isNaN(hotelId)) {
+    return { title: "Hotel Details | Colombo Dining & Events Guide" };
+  }
+  const { hotel } = await getHotelDetails(hotelId);
+  if (!hotel) {
+    return { title: "Hotel Not Found | Colombo Dining & Events Guide" };
+  }
+  return {
+    title: `${hotel.hotel_name} | Colombo Dining & Events Guide`,
+    description:
+      hotel.description?.slice(0, 155) ||
+      `Explore dining, buffet schedules and details for ${hotel.hotel_name} in Colombo.`,
+  };
+}
+
 export default async function HotelDetailsPage({
   params,
 }: HotelPageProps) {
@@ -42,98 +66,8 @@ export default async function HotelDetailsPage({
     notFound();
   }
 
-  // ------------------------------------------------------------
-  // FETCH ALL HOTEL DATA IN PARALLEL
-  // ------------------------------------------------------------
-
-  const [
-    { data: hotel, error: hotelError },
-    { data: schedules },
-    { data: features },
-    { data: favoriteDishes },
-  ] = await Promise.all([
-    // ----------------------------------------------------------
-    // HOTEL
-    // ----------------------------------------------------------
-
-    supabase
-      .from("hotels")
-      .select(`
-        hotel_id,
-        hotel_name,
-        restaurant_name,
-        location,
-        address,
-        website,
-        contact_number,
-        image_url,
-        description,
-        special_notes,
-        buffet_status,
-        latitude,
-        longitude,
-        Rating,
-        google_review_url,
-        rate_verified_at,
-        cash_cow_dish,
-        cash_cow_description
-      `)
-      .eq("hotel_id", hotelId)
-      .single(),
-
-    // ----------------------------------------------------------
-    // BUFFET SCHEDULES
-    // ----------------------------------------------------------
-
-    supabase
-      .from("buffet_schedules")
-      .select(`
-        schedule_id,
-        hotel_id,
-        day_group,
-        meal_type,
-        buffet_name,
-        price_lkr,
-        buffet_time,
-        breakfast_included,
-        special_note,
-        source_value
-      `)
-      .eq("hotel_id", hotelId)
-      .order("schedule_id"),
-
-    // ----------------------------------------------------------
-    // FEATURES
-    // ----------------------------------------------------------
-
-    supabase
-      .from("features")
-      .select(`
-        feature_id,
-        hotel_id,
-        schedule_id,
-        feature_name,
-        feature_description
-      `)
-      .eq("hotel_id", hotelId)
-      .order("feature_id"),
-
-    // ----------------------------------------------------------
-    // CUSTOMER FAVORITE DISHES
-    // ----------------------------------------------------------
-
-    supabase
-      .from("favorite_dishes")
-      .select(`
-        favorite_id,
-        hotel_id,
-        dish_name,
-        customer_name,
-        created_at
-      `)
-      .eq("hotel_id", hotelId)
-      .order("created_at", { ascending: false }),
-  ]);
+  const { hotel, hotelError, schedules, features, favoriteDishes } =
+    await getHotelDetails(hotelId);
 
   // ------------------------------------------------------------
   // HOTEL NOT FOUND
@@ -199,14 +133,14 @@ export default async function HotelDetailsPage({
 
         <div className="relative h-64 w-full sm:h-[360px]">
 
-          {hotel.image_url ? (
-            <img
-              src={hotel.image_url}
+          {toImageSrc(hotel.image_url) ? (
+            <Image
+              src={toImageSrc(hotel.image_url)!}
               alt={hotel.hotel_name}
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-              className="h-full w-full object-cover"
+              fill
+              priority
+              sizes="(max-width: 1500px) 100vw, 1500px"
+              className="object-cover"
             />
           ) : (
             <div className="flex h-full w-full items-center justify-center bg-slate-100 text-slate-400">
@@ -690,14 +624,12 @@ export default async function HotelDetailsPage({
           FAVORITE DISH FORM
       ========================================================= */}
 
-      <section className="mx-6 mb-6 rounded-2xl border border-slate-200 bg-white surface-card p-6 shadow-sm">
-
+      <div className="mb-6">
         <FavoriteDishForm
           hotelId={hotel.hotel_id}
           hotelName={hotel.hotel_name}
         />
-
-      </section>
+      </div>
 
       {/* ========================================================
           CUSTOMER FAVORITE DISHES

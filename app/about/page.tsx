@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { MapPin, MessageSquareText, Search, UtensilsCrossed } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "About | Colombo Dining & Events Guide",
+  description: "Learn about the Colombo Dining & Events Guide directory.",
+};
 
 const features = [
   { icon: Search, title: "Explore dining", text: "Browse hotel buffets, restaurants and cafés using the details available in our directory." },

@@ -60,7 +60,7 @@ export default function RootLayout({
 
             {/* Fixed Header */}
             <div className="shrink-0">
-              <Suspense fallback={<div className="h-16" />}>
+              <Suspense fallback={<div className="h-[76px]" />}>
                 <Header />
               </Suspense>
             </div>

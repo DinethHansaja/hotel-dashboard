@@ -11,6 +11,14 @@ export function toExternalUrl(value: string | null | undefined): string | null {
   }
 }
 
+/** Return a safe local path or web URL for next/image. */
+export function toImageSrc(value: string | null | undefined): string | null {
+  const raw = value?.trim();
+  if (!raw) return null;
+  if (raw.startsWith("/")) return raw;
+  return toExternalUrl(raw);
+}
+
 /** Format only real, non-future dates supplied by the source data. */
 export function formatDataDate(value: string | null | undefined): string | null {
   if (!value?.trim()) return null;

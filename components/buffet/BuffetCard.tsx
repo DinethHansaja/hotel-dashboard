@@ -1,8 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useSavedHotels } from "@/lib/useSavedHotels";
-import { formatDataDate, toExternalUrl } from "@/lib/commercialData";
+import { formatDataDate, toExternalUrl, toImageSrc } from "@/lib/commercialData";
 
 import {
   Heart,
@@ -124,15 +125,13 @@ export default function BuffetCard({
 
       <div className="relative aspect-[16/9] overflow-hidden bg-slate-100">
 
-        {imageUrl ? (
-          <img
-            src={imageUrl}
+        {toImageSrc(imageUrl) ? (
+          <Image
+            src={toImageSrc(imageUrl)!}
             alt={`${hotelName} buffet`}
-            loading="lazy"
-            decoding="async"
-            width={800}
-            height={450}
-            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+            className="object-cover transition duration-500 group-hover:scale-105"
           />
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200">

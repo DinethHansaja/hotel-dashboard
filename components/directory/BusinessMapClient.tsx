@@ -113,18 +113,7 @@ export default function BusinessMapClient({
               sticky
               className="!border-0 !bg-transparent !p-0 !shadow-none"
             >
-              <div className="w-64 overflow-hidden rounded-xl border border-slate-200 bg-white surface-card shadow-xl">
-                {business.imageUrl && (
-                  <img
-                    src={business.imageUrl}
-                    alt=""
-                    width={320}
-                    height={112}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-28 w-full object-cover"
-                  />
-                )}
+              <div className="w-60 overflow-hidden rounded-xl border border-slate-200 bg-white surface-card shadow-xl">
                 <div className="p-3">
                   <span className="inline-flex rounded-full bg-[#c79a45]/15 px-2.5 py-1 text-[11px] font-semibold text-[#8b682b]">
                     {business.category || (kind === "cafe" ? "Cafe" : "Restaurant")}

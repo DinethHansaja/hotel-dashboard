@@ -1,5 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, UtensilsCrossed } from "lucide-react";
+import { toImageSrc } from "@/lib/commercialData";
 
 type CashCowHotel = {
   hotel_id: number;
@@ -66,13 +68,13 @@ export default function CashCowSection({
           >
             {/* Image */}
             <div className="relative h-48 overflow-hidden bg-slate-100">
-              {hotel.image_url ? (
-                <img
-                  src={hotel.image_url}
+              {toImageSrc(hotel.image_url) ? (
+                <Image
+                  src={toImageSrc(hotel.image_url)!}
                   alt={hotel.hotel_name}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               ) : (
                 <div className="flex h-full items-center justify-center text-sm text-slate-400">

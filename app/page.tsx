@@ -1,8 +1,7 @@
-import { supabase } from "@/lib/supabase";
+import { getHomePageData } from "@/lib/queries";
 import { isActiveColomboBusiness } from "@/lib/commercialData";
 
-// This page reads live hotel, restaurant and café records from Supabase.
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 import HeroSection from "@/components/home/HeroSection";
 import HotelMap from "@/components/home/HotelMap";
@@ -56,36 +55,23 @@ function buildDiningAreas(
 }
 
 export default async function HomePage() {
-  const [hotelResult, cashCowResult, restaurantResult, cafeResult, reviewResult] =
-    await Promise.all([
-      supabase
-        .from("hotels")
-        .select("hotel_id, hotel_name, restaurant_name, image_url, location, latitude, longitude, Rating", { count: "exact" })
-        .order("hotel_id"),
-      supabase
-        .from("hotels")
-        .select("hotel_id, hotel_name, restaurant_name, image_url, cash_cow_dish, cash_cow_description")
-        .not("cash_cow_dish", "is", null)
-        .neq("cash_cow_dish", "")
-        .limit(6),
-      supabase
-        .from("restaurants")
-        .select("business_id, restaurant_name, cuisine_or_category, area, image_url, rating, review_count, price_range, verification_status, notes")
-        .order("rating", { ascending: false, nullsFirst: false })
-        .order("review_count", { ascending: false, nullsFirst: false }),
-      supabase
-        .from("cafes")
-        .select("business_id, cafe_name, business_type, area, image_url, rating, review_count, price_range, verification_status, notes")
-        .order("rating", { ascending: false, nullsFirst: false })
-        .order("review_count", { ascending: false, nullsFirst: false }),
-      supabase.from("reviews").select("review_id", { count: "exact", head: true }),
-    ]);
+  const {
+    hotels,
+    hotelCount,
+    hotelError,
+    cashCowHotels,
+    restaurants: rawRestaurants,
+    restaurantError,
+    cafes: rawCafes,
+    cafeError,
+    reviewCount,
+    reviewError,
+  } = await getHomePageData();
 
-  if (hotelResult.error) console.error("Unable to load homepage hotels:", hotelResult.error.message);
-  if (restaurantResult.error) console.error("Unable to load homepage restaurants:", restaurantResult.error.message);
-  if (cafeResult.error) console.error("Unable to load homepage cafes:", cafeResult.error.message);
+  if (hotelError) console.error("Unable to load homepage hotels:", hotelError);
+  if (restaurantError) console.error("Unable to load homepage restaurants:", restaurantError);
+  if (cafeError) console.error("Unable to load homepage cafes:", cafeError);
 
-  const hotels = hotelResult.data ?? [];
   const hotelLocations = hotels.map((hotel) => ({
     hotel_id: hotel.hotel_id,
     hotel_name: hotel.hotel_name,
@@ -111,13 +97,13 @@ export default async function HomePage() {
       rating: toNumber(hotel.Rating),
     }));
 
-  const restaurants = (restaurantResult.data ?? []).filter((place) =>
+  const restaurants = rawRestaurants.filter((place) =>
     isActiveColomboBusiness({
       verificationStatus: place.verification_status,
       notes: place.notes,
     })
   );
-  const cafes = (cafeResult.data ?? []).filter((place) =>
+  const cafes = rawCafes.filter((place) =>
     isActiveColomboBusiness({
       verificationStatus: place.verification_status,
       notes: place.notes,
@@ -149,7 +135,6 @@ export default async function HomePage() {
   ];
 
   const diningAreas = buildDiningAreas(restaurants, cafes);
-  const { data: cashCowHotels } = cashCowResult;
   const heroImage = hotels.find((hotel) => hotel.image_url)?.image_url ?? null;
 
   return (
@@ -173,7 +158,7 @@ export default async function HomePage() {
               </div>
             </div>
 
-            {hotelResult.error && (
+            {hotelError && (
               <p role="status" className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-slate-700">
                 The hotel map is temporarily unavailable. Please try again later.
               </p>
@@ -199,10 +184,10 @@ export default async function HomePage() {
 
           <DirectoryTrustSection
             stats={{
-              hotels: hotelResult.error ? null : hotelResult.count ?? hotels.length,
-              restaurants: restaurantResult.error ? null : restaurants.length,
-              cafes: cafeResult.error ? null : cafes.length,
-              reviews: reviewResult.error ? null : reviewResult.count ?? 0,
+              hotels: hotelError ? null : hotelCount ?? hotels.length,
+              restaurants: restaurantError ? null : restaurants.length,
+              cafes: cafeError ? null : cafes.length,
+              reviews: reviewError ? null : reviewCount ?? 0,
             }}
           />
         </div>

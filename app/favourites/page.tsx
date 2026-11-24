@@ -15,7 +15,11 @@ export default function FavouritesPage() {
   const [error, setError] = useState(false);
 
   useEffect(() => {
-    if (!savedHotelIds.length) return;
+    if (!savedHotelIds.length) {
+      setHotels([]);
+      setLoading(false);
+      return;
+    }
     let active = true;
     void supabase.from("hotels").select("hotel_id, hotel_name, image_url, address, location, restaurant_name").in("hotel_id", savedHotelIds)
       .then(({ data, error: requestError }) => {

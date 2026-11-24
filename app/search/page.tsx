@@ -1,8 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Coffee, Hotel, Search, UtensilsCrossed } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import { isActiveColomboBusiness } from "@/lib/commercialData";
+
+export const metadata: Metadata = {
+  title: "Search | Colombo Dining & Events Guide",
+  description: "Search Colombo hotels, buffet meals, restaurants and cafés.",
+};
 
 type SearchPageProps = { searchParams: Promise<{ q?: string | string[] }> };
 

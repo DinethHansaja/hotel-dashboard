@@ -1,17 +1,21 @@
+import Image from "next/image";
 import Link from "next/link";
+import { toImageSrc } from "@/lib/commercialData";
 
 export default function HeroSection({ heroImage }: { heroImage?: string | null }) {
+  const safeHeroImage = toImageSrc(heroImage);
+
   return (
     <section className="relative isolate overflow-hidden rounded-3xl bg-[#0b1420] px-6 py-12 text-white md:px-12 md:py-16 lg:px-16 lg:py-20">
-      {heroImage && (
-        <img
-          src={heroImage}
+      {safeHeroImage && (
+        <Image
+          src={safeHeroImage}
           alt=""
           aria-hidden="true"
-          loading="eager"
-          fetchPriority="high"
-          decoding="async"
-          className="absolute inset-0 -z-20 h-full w-full object-cover"
+          fill
+          priority
+          sizes="(max-width: 1500px) 100vw, 1500px"
+          className="-z-20 object-cover"
         />
       )}
       <div className="absolute inset-0 -z-10 bg-[#0b1420]/75" />

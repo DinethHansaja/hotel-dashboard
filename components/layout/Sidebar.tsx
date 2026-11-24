@@ -34,8 +34,8 @@ export default function Sidebar() {
    * This gives us the desired hover behavior.
    */
   const expanded =
-    !manuallyCollapsed &&
-    (isHovered || !ignoreHover);
+    !manuallyCollapsed ||
+    (isHovered && !ignoreHover);
 
   const handleMouseEnter = () => {
     setIsHovered(true);

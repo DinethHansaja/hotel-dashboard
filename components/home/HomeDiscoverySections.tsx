@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Coffee, MapPin, Star, Utensils } from "lucide-react";
 import { menuItems } from "@/components/layout/navigation";
+import { toImageSrc } from "@/lib/commercialData";
 
 export type FeaturedPlace = {
   id: string;
@@ -51,13 +53,13 @@ function PlaceCard({ place }: { place: FeaturedPlace }) {
         className="block"
       >
         <div className="relative h-44 overflow-hidden bg-slate-100">
-          {place.imageUrl ? (
-            <img
-              src={place.imageUrl}
+          {toImageSrc(place.imageUrl) ? (
+            <Image
+              src={toImageSrc(place.imageUrl)!}
               alt={place.name}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
+              className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
             />
           ) : (
             <div className="flex h-full items-center justify-center bg-[#f3eee4]">
@@ -113,9 +115,9 @@ export function FeaturedHotelsPanel({ hotels }: { hotels: FeaturedHotel[] }) {
         <div className="mt-5 divide-y divide-slate-200">
           {hotels.slice(0, 4).map((hotel) => (
             <Link key={hotel.hotel_id} href={`/hotels/${hotel.hotel_id}`} className="group flex gap-3 py-3 first:pt-0 last:pb-0">
-              <div className="h-14 w-16 shrink-0 overflow-hidden rounded-lg bg-slate-100">
-                {hotel.image_url ? (
-                  <img src={hotel.image_url} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+              <div className="relative h-14 w-16 shrink-0 overflow-hidden rounded-lg bg-slate-100">
+                {toImageSrc(hotel.image_url) ? (
+                  <Image src={toImageSrc(hotel.image_url)!} alt="" fill sizes="64px" className="object-cover" />
                 ) : (
                   <div className="h-full w-full bg-[#f3eee4]" />
                 )}
