@@ -6,6 +6,7 @@ export const revalidate = 300;
 import HeroSection from "@/components/home/HeroSection";
 import HotelMap from "@/components/home/HotelMap";
 import CashCowSection from "@/components/home/CashCowSection";
+import { Reveal } from "@/components/motion/MotionPrimitives";
 import {
   DirectoryTrustSection,
   DiningAreasSection,
@@ -144,7 +145,7 @@ export default async function HomePage() {
           <HeroSection heroImage={heroImage} />
 
           <section id="hotel-map" className="scroll-mt-24" aria-labelledby="hotel-map-heading">
-            <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <Reveal className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="text-sm font-semibold uppercase tracking-[0.12em] text-[#8b682b]">Discover stays</p>
                 <h2 id="hotel-map-heading" className="section-title mt-1">Find a hotel on the map</h2>
@@ -156,7 +157,7 @@ export default async function HomePage() {
                 <span className="text-xl font-semibold tabular-nums text-slate-900">{mappedHotelCount}</span>
                 <span className="text-sm text-slate-500">mapped hotels</span>
               </div>
-            </div>
+            </Reveal>
 
             {hotelError && (
               <p role="status" className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-slate-700">
@@ -165,11 +166,11 @@ export default async function HomePage() {
             )}
 
             <div className="grid min-w-0 items-stretch gap-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(300px,0.8fr)]">
-              <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white p-1.5 surface-card">
+              <Reveal className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white p-1.5 surface-card">
                 <div className="h-[360px] overflow-hidden rounded-xl sm:h-[400px] lg:h-[460px]" role="region" aria-label="Interactive map of Colombo hotels">
                   <HotelMap hotels={hotelLocations} />
                 </div>
-              </div>
+              </Reveal>
               <FeaturedHotelsPanel hotels={featuredHotels} />
             </div>
           </section>

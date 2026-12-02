@@ -19,6 +19,7 @@ import BusinessMap from "@/components/directory/BusinessMap";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import type { DirectoryBusiness } from "@/types/database";
 import { formatDataDate, toExternalUrl, toImageSrc } from "@/lib/commercialData";
+import { HeroContentItem, Reveal, SmoothSwap, StaggerGrid, StaggerItem } from "@/components/motion/MotionPrimitives";
 
 export type { DirectoryBusiness };
 
@@ -312,7 +313,7 @@ export default function BusinessDirectory({
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
       <div className="page-container p-5 md:p-8">
-        <div className="mb-7">
+        <HeroContentItem className="mb-7">
           <Breadcrumbs items={[{ label: title }]} />
 
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
@@ -335,7 +336,7 @@ export default function BusinessDirectory({
               {filteredBusinesses.length === 1 ? "" : "s"} available
             </div>
           </div>
-        </div>
+        </HeroContentItem>
 
         <section
           aria-label={title + " search and filters"}
@@ -412,7 +413,7 @@ export default function BusinessDirectory({
         {(
           kind === "cafe" || kind === "restaurant"
         ) ? (
-          <section className="mb-8">
+          <Reveal className="mb-8">
             <div className="mb-3">
               <h2 className="text-xl font-semibold text-slate-900">{title} map</h2>
               <p className="mt-1 text-sm text-slate-500">Hover over a marker for a preview, or select one to see the {singular} details.</p>
@@ -421,7 +422,7 @@ export default function BusinessDirectory({
               <BusinessMap businesses={filteredBusinesses} kind={kind} selectedBusinessId={selectedBusiness?.id ?? null} onSelectBusiness={setSelectedBusinessId} />
               <article className="flex min-h-[380px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white surface-card shadow-sm lg:h-[560px]">
               {selectedBusiness ? (
-                <>
+                <SmoothSwap swapKey={selectedBusiness.id} className="flex h-full flex-col">
                   <div className="relative h-56 shrink-0 bg-slate-100">
                     {selectedBusiness.imageUrl ? <img src={selectedBusiness.imageUrl} alt={selectedBusiness.name} loading="lazy" decoding="async" className="h-full w-full object-cover" /> : <div className="flex h-full items-center justify-center bg-[#f3eee4]"><Coffee className="h-14 w-14 text-[#8b682b]" /></div>}
                     {selectedBusiness.area && <span className="absolute right-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-slate-700 shadow">{selectedBusiness.area}</span>}
@@ -447,11 +448,11 @@ export default function BusinessDirectory({
                       <div><h4 className="font-semibold text-slate-800"><Icon className="mr-2 inline h-4 w-4 text-[#8b682b]" />{kind === "cafe" ? "Cafe details" : "Restaurant details"}</h4><p className="mt-2 text-sm text-slate-600">{selectedBusiness.priceRange || "Price range not provided"}</p></div>
                     </div>
                   </div>
-                </>
+                </SmoothSwap>
               ) : <div className="flex h-full items-center justify-center p-8 text-center text-slate-500">No {singular}s match the selected filters.</div>}
               </article>
             </div>
-          </section>
+          </Reveal>
         ) : (
         <section className="mb-8">
           <div className="mb-3">
@@ -491,20 +492,23 @@ export default function BusinessDirectory({
               {filteredBusinesses.length === 1 ? "" : "s"}
             </p>
 
-            <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {paginatedBusinesses.map((business) => {
-                const mapUrl = getMapUrl(business);
+            <SmoothSwap swapKey={safePage}>
+              <StaggerGrid className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
+                {paginatedBusinesses.map((business) => {
+                  const mapUrl = getMapUrl(business);
 
-                return (
-                  <BusinessCard
-                    key={business.id}
-                    business={business}
-                    kind={kind}
-                    mapUrl={mapUrl}
-                  />
-                );
-              })}
-            </div>
+                  return (
+                    <StaggerItem key={business.id}>
+                      <BusinessCard
+                        business={business}
+                        kind={kind}
+                        mapUrl={mapUrl}
+                      />
+                    </StaggerItem>
+                  );
+                })}
+              </StaggerGrid>
+            </SmoothSwap>
 
             {totalPages > 1 && (
               <div className="mt-8 flex items-center justify-center gap-2">

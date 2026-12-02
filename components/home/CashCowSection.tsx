@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, UtensilsCrossed } from "lucide-react";
 import { toImageSrc } from "@/lib/commercialData";
+import { Reveal, StaggerGrid, StaggerItem } from "@/components/motion/MotionPrimitives";
 
 type CashCowHotel = {
   hotel_id: number;
@@ -32,7 +33,7 @@ export default function CashCowSection({
   return (
     <section className="rounded-[24px] border border-slate-200 bg-white p-6 shadow-sm md:p-8">
       {/* Section Header */}
-      <div className="mb-7 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <Reveal className="mb-7 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="text-sm font-semibold text-[#8b682b]">
             From hotel listings
@@ -57,14 +58,14 @@ export default function CashCowSection({
             {cashCowHotels.length} featured
           </span>
         </div>
-      </div>
+      </Reveal>
 
       {/* CashCow Cards */}
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <StaggerGrid className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {cashCowHotels.slice(0, 6).map((hotel) => (
+          <StaggerItem key={hotel.hotel_id}>
           <article
-            key={hotel.hotel_id}
-            className="group overflow-hidden rounded-[20px] border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+            className="group h-full overflow-hidden rounded-[20px] border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
           >
             {/* Image */}
             <div className="relative h-48 overflow-hidden bg-slate-100">
@@ -127,8 +128,9 @@ export default function CashCowSection({
               </Link>
             </div>
           </article>
+          </StaggerItem>
         ))}
-      </div>
+      </StaggerGrid>
     </section>
   );
 }

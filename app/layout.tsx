@@ -7,6 +7,7 @@ import "./globals.css";
 import Sidebar from "@/components/layout/Sidebar";
 import Header from "@/components/layout/Header";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
+import { MotionProvider } from "@/components/motion/MotionPrimitives";
 import { SiteFooter } from "@/components/home/HomeDiscoverySections";
 
 const geistSans = localFont({
@@ -67,8 +68,10 @@ export default function RootLayout({
 
             {/* ONLY THIS AREA SCROLLS */}
             <div id="main-content" tabIndex={-1} className="scrollbar-hidden min-h-0 flex-1 overflow-y-auto overflow-x-hidden focus:outline-none">
-              {children}
-              <SiteFooter />
+              <MotionProvider>
+                {children}
+                <SiteFooter />
+              </MotionProvider>
             </div>
 
           </div>

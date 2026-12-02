@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 
 import BuffetCard from "./BuffetCard";
+import { SmoothSwap, StaggerGrid, StaggerItem } from "@/components/motion/MotionPrimitives";
 
 type Buffet = {
   hotel_id: number;
@@ -173,15 +174,16 @@ export default function BuffetGrid({
 
       {/* HOTEL GRID */}
 
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+      <SmoothSwap swapKey={currentPage}>
+        <StaggerGrid className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
 
-        {currentBuffets.map(
-          (buffet) => (
-            <BuffetCard
-              key={buffet.hotel_id}
-              hotelId={
-                buffet.hotel_id
-              }
+          {currentBuffets.map(
+            (buffet) => (
+              <StaggerItem key={buffet.hotel_id}>
+                <BuffetCard
+                  hotelId={
+                    buffet.hotel_id
+                  }
               hotelName={
                 buffet.hotel_name
               }
@@ -250,10 +252,12 @@ export default function BuffetGrid({
                 buffet.latest_review_rating
               }
             />
-          )
-        )}
+              </StaggerItem>
+            )
+          )}
 
-      </div>
+        </StaggerGrid>
+      </SmoothSwap>
 
       {/* PAGINATION */}
 

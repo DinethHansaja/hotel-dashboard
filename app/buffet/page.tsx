@@ -4,6 +4,7 @@ import { getBuffetPageData } from "@/lib/queries";
 import BuffetFilters from "@/components/buffet/BuffetFilters";
 import BuffetGrid from "@/components/buffet/BuffetGrid";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
+import { HeroContentItem, Reveal } from "@/components/motion/MotionPrimitives";
 
 export const revalidate = 300;
 
@@ -781,7 +782,7 @@ export default async function BuffetPage({
 
         {/* PAGE HEADER */}
 
-        <div className="mb-7">
+        <HeroContentItem className="mb-7">
 
           <Breadcrumbs items={[{ label: "Buffet Guide" }]} />
 
@@ -812,13 +813,13 @@ export default async function BuffetPage({
             </div>
 
           </div>
-        </div>
+        </HeroContentItem>
 
         {/* FILTERS */}
 
-        <div className="mb-7">
+        <Reveal className="mb-7">
           <BuffetFilters />
-        </div>
+        </Reveal>
 
         {/* HOTELS */}
 

@@ -32,7 +32,7 @@ export default function WriteReviewModal({
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const isSubmittingRef = useRef(false);
   const closeHandlerRef = useRef<() => void>(() => {});
-  const [hotels, setHotels] = useState<Hotel[]>([]);
+  const [hotels, setHotels] = useState<Hotel[]>(initialHotels ?? []);
 
   const [hotelId, setHotelId] = useState("");
   const [reviewType, setReviewType] = useState<"dining" | "stay">(
@@ -59,11 +59,7 @@ export default function WriteReviewModal({
 
   useEffect(() => {
     if (!isOpen) return;
-
-    if (initialHotels && initialHotels.length > 0) {
-      setHotels(initialHotels);
-      return;
-    }
+    if (initialHotels && initialHotels.length > 0) return;
 
     async function loadHotels() {
       setLoadingHotels(true);
@@ -357,7 +353,7 @@ export default function WriteReviewModal({
                   : "Choose a hotel"}
               </option>
 
-              {hotels.map((hotel) => (
+              {(initialHotels && initialHotels.length > 0 ? initialHotels : hotels).map((hotel) => (
                 <option
                   key={hotel.hotel_id}
                   value={hotel.hotel_id}

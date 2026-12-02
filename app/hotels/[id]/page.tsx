@@ -6,6 +6,7 @@ import { getHotelDetails } from "@/lib/queries";
 import FavoriteDishForm from "@/components/hotels/FavoriteDishForm";
 import SaveHotelButton from "@/components/hotels/SaveHotelButton";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
+import { HeroBackdrop, HeroContentItem, Reveal } from "@/components/motion/MotionPrimitives";
 import type { FavoriteDish } from "@/types/database";
 import { formatDataDate, toExternalUrl, toImageSrc } from "@/lib/commercialData";
 
@@ -131,17 +132,19 @@ export default async function HotelDetailsPage({
 
       <section className="mx-6 mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-white surface-card shadow-sm">
 
-        <div className="relative h-64 w-full sm:h-[360px]">
+        <div className="relative h-64 w-full overflow-hidden sm:h-[360px]">
 
           {toImageSrc(hotel.image_url) ? (
-            <Image
-              src={toImageSrc(hotel.image_url)!}
-              alt={hotel.hotel_name}
-              fill
-              priority
-              sizes="(max-width: 1500px) 100vw, 1500px"
-              className="object-cover"
-            />
+            <HeroBackdrop className="absolute inset-0">
+              <Image
+                src={toImageSrc(hotel.image_url)!}
+                alt={hotel.hotel_name}
+                fill
+                priority
+                sizes="(max-width: 1500px) 100vw, 1500px"
+                className="object-cover"
+              />
+            </HeroBackdrop>
           ) : (
             <div className="flex h-full w-full items-center justify-center bg-slate-100 text-slate-400">
               No hotel image available
@@ -154,7 +157,7 @@ export default async function HotelDetailsPage({
 
           {/* Hotel name */}
 
-          <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between gap-4 p-5 text-white sm:p-8">
+          <HeroContentItem delay={0.1} className="absolute bottom-0 left-0 right-0 flex items-end justify-between gap-4 p-5 text-white sm:p-8">
 
             <div className="min-w-0">
             <h1 className="page-title text-white">
@@ -170,7 +173,7 @@ export default async function HotelDetailsPage({
             </div>
             <SaveHotelButton hotelId={hotel.hotel_id} hotelName={hotel.hotel_name} />
 
-          </div>
+          </HeroContentItem>
         </div>
 
         {/* ======================================================
@@ -284,6 +287,7 @@ export default async function HotelDetailsPage({
           MAIN CONTENT
       ========================================================= */}
 
+      <Reveal>
       <div className="mx-6 mt-6 grid gap-6 lg:grid-cols-3">
 
         {/* ======================================================
@@ -456,6 +460,7 @@ export default async function HotelDetailsPage({
         </section>
 
       </div>
+      </Reveal>
 
       {/* ========================================================
           FEATURES

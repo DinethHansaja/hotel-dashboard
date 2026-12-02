@@ -6,6 +6,7 @@ import Link from "next/link";
 import { CalendarDays, ExternalLink, Heart, MapPin, Phone, Search } from "lucide-react";
 import { useSavedHotels } from "@/lib/useSavedHotels";
 import { toExternalUrl, toImageSrc } from "@/lib/commercialData";
+import { StaggerGrid, StaggerItem } from "@/components/motion/MotionPrimitives";
 
 export type EventHotel = {
   hotel_id: number;
@@ -81,14 +82,14 @@ export default function EventsDirectory({
             <p className="mt-2 text-sm text-slate-500">Please refresh the page to try again.</p>
           </div>
         ) : visibleHotels.length ? (
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <StaggerGrid className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {visibleHotels.map((hotel) => {
               const phone = hotel.contact_number;
               const website = toExternalUrl(hotel.website);
               return (
+                <StaggerItem key={hotel.hotel_id}>
                 <article
-                  key={hotel.hotel_id}
-                  className="overflow-hidden rounded-2xl border border-slate-200 bg-white surface-card"
+                  className="card-interactive h-full overflow-hidden rounded-2xl border border-slate-200 bg-white surface-card"
                 >
                   <div className="relative aspect-[16/9] bg-slate-100">
                     {toImageSrc(hotel.image_url) ? (
@@ -165,9 +166,10 @@ export default function EventsDirectory({
                     </Link>
                   </div>
                 </article>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerGrid>
         ) : (
           <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
             <h2 className="font-semibold">No hotels match this search</h2>

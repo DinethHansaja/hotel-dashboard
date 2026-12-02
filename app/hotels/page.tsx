@@ -12,6 +12,7 @@ import SaveHotelButton from "@/components/hotels/SaveHotelButton";
 import RetryHotelsButton from "@/components/hotels/RetryHotelsButton";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import { toExternalUrl, toImageSrc } from "@/lib/commercialData";
+import { HeroContentItem, StaggerGrid, StaggerItem } from "@/components/motion/MotionPrimitives";
 
 export const revalidate = 300;
 
@@ -49,7 +50,7 @@ export default async function HotelsPage() {
           PAGE HEADER
       ========================== */}
       <section className="border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-[1500px] px-6 py-10 md:px-8">
+        <HeroContentItem className="mx-auto max-w-[1500px] px-6 py-10 md:px-8">
           <Breadcrumbs items={[{ label: "Hotels" }]} />
           <p className="text-sm font-semibold text-[#8b682b]">
             Colombo Hotels
@@ -74,7 +75,7 @@ export default async function HotelsPage() {
               hotels available
             </span>
           </div>
-        </div>
+        </HeroContentItem>
       </section>
 
       {/* =========================
@@ -82,11 +83,11 @@ export default async function HotelsPage() {
       ========================== */}
       <section className="mx-auto max-w-[1500px] px-6 py-8 md:px-8">
         {hotels && hotels.length > 0 ? (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <StaggerGrid className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {hotels.map((hotel) => (
+              <StaggerItem key={hotel.hotel_id}>
               <article
-                key={hotel.hotel_id}
-                className="group overflow-hidden rounded-2xl border border-slate-200 bg-white surface-card shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg"
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white surface-card card-interactive shadow-sm"
               >
                 {/* =========================
                     HOTEL IMAGE
@@ -162,8 +163,9 @@ export default async function HotelsPage() {
                   </div>
                 </div>
               </article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         ) : (
           /* =========================
              NO HOTELS
