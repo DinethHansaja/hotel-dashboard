@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
@@ -20,6 +21,8 @@ import {
 
 import { supabase } from "@/lib/supabase";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
+import { toImageSrc } from "@/lib/commercialData";
+import { HeroContentItem } from "@/components/motion/MotionPrimitives";
 
 type Hotel = {
   hotel_id: number | string;
@@ -342,7 +345,7 @@ export default function CompareClient({
         {/* ================= HEADER ================= */}
 
         <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white surface-card shadow-sm">
-          <div className="border-b border-slate-200 px-6 py-7 md:px-8">
+          <HeroContentItem className="border-b border-slate-200 px-6 py-7 md:px-8">
             <Breadcrumbs items={[{ label: "Compare hotels" }]} />
             <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
 
@@ -377,7 +380,7 @@ export default function CompareClient({
                 )}
               </div>
             </div>
-          </div>
+          </HeroContentItem>
 
           {/* ================= HOTEL PICKER ================= */}
 
@@ -514,7 +517,7 @@ export default function CompareClient({
                 return (
                   <article key={id} className="overflow-hidden rounded-2xl border border-slate-200 bg-white surface-card">
                     <div className="relative aspect-[16/9] bg-slate-100">
-                      {hotel.image_url ? <img src={hotel.image_url} alt={hotel.hotel_name || "Hotel"} loading="lazy" decoding="async" className="h-full w-full object-cover" /> : <div className="flex h-full items-center justify-center"><HotelIcon className="h-10 w-10 text-slate-300" /></div>}
+                      {toImageSrc(hotel.image_url) ? <Image src={toImageSrc(hotel.image_url)!} alt={hotel.hotel_name || "Hotel"} fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover" /> : <div className="flex h-full items-center justify-center"><HotelIcon className="h-10 w-10 text-slate-300" /></div>}
                       <button type="button" onClick={() => removeHotel(id)} aria-label={`Remove ${hotel.hotel_name || "hotel"}`} className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-white text-slate-600 shadow"><X className="h-4 w-4" /></button>
                     </div>
                     <div className="p-5">
@@ -580,14 +583,14 @@ export default function CompareClient({
                           <X className="h-4 w-4" />
                         </button>
 
-                        <div className="overflow-hidden rounded-2xl bg-slate-100">
-                          {hotel.image_url ? (
-                            <img
-                              src={hotel.image_url}
+                        <div className="relative h-52 overflow-hidden rounded-2xl bg-slate-100">
+                          {toImageSrc(hotel.image_url) ? (
+                            <Image
+                              src={toImageSrc(hotel.image_url)!}
                               alt={hotel.hotel_name || "Hotel"}
-                              loading="lazy"
-                              decoding="async"
-                              className="h-52 w-full object-cover"
+                              fill
+                              sizes="(max-width: 1500px) 33vw, 400px"
+                              className="object-cover"
                             />
                           ) : (
                             <div className="flex h-52 items-center justify-center">

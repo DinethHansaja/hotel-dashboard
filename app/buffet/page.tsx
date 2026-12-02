@@ -3,8 +3,8 @@ import { getBuffetPageData } from "@/lib/queries";
 
 import BuffetFilters from "@/components/buffet/BuffetFilters";
 import BuffetGrid from "@/components/buffet/BuffetGrid";
-import Breadcrumbs from "@/components/layout/Breadcrumbs";
-import { HeroContentItem, Reveal } from "@/components/motion/MotionPrimitives";
+import PageHero from "@/components/layout/PageHero";
+import { Reveal } from "@/components/motion/MotionPrimitives";
 
 export const revalidate = 300;
 
@@ -778,42 +778,23 @@ export default async function BuffetPage({
 
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
-      <div className="page-container p-5 md:p-8">
-
-        {/* PAGE HEADER */}
-
-        <HeroContentItem className="mb-7">
-
-          <Breadcrumbs items={[{ label: "Buffet Guide" }]} />
-
-          {/* TITLE */}
-
-          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-
-            <div>
-              <h1 className="page-title">
-                Buffet Guide
-              </h1>
-
-              <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-500 md:text-base">
-                Discover the best buffet experiences in Colombo.
-                Compare prices, varieties and reviews to find
-                your perfect dining experience.
-              </p>
-              <p className="mt-2 max-w-3xl text-xs leading-5 text-slate-500">Prices and schedules are listing information and may change. Contact the hotel to confirm current details before visiting.</p>
-            </div>
-
-            {/* COUNT */}
-
-            <div className="rounded-xl bg-white px-4 py-3 text-sm shadow-sm ring-1 ring-slate-200">
-              <span className="font-semibold text-slate-900">
-                {filteredBuffets.length}
-              </span>{" "}
-              hotels available
-            </div>
-
+      <PageHero
+        breadcrumbs={[{ label: "Buffet Guide" }]}
+        eyebrow="Colombo Hotel Dining"
+        title="Buffet Guide"
+        description="Discover the best buffet experiences in Colombo. Compare prices, varieties and reviews to find your perfect dining experience."
+        note="Prices and schedules are listing information and may change. Contact the hotel to confirm current details before visiting."
+        rightSlot={
+          <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm">
+            <span className="font-semibold tabular-nums text-slate-900">
+              {filteredBuffets.length}
+            </span>{" "}
+            hotels available
           </div>
-        </HeroContentItem>
+        }
+      />
+
+      <div className="page-container p-5 md:p-8">
 
         {/* FILTERS */}
 

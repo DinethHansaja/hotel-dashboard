@@ -6,7 +6,7 @@ import { getHotelDetails } from "@/lib/queries";
 import FavoriteDishForm from "@/components/hotels/FavoriteDishForm";
 import SaveHotelButton from "@/components/hotels/SaveHotelButton";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
-import { HeroBackdrop, HeroContentItem, Reveal } from "@/components/motion/MotionPrimitives";
+import { HeroContentItem, ImageMaskReveal, Reveal } from "@/components/motion/MotionPrimitives";
 import type { FavoriteDish } from "@/types/database";
 import { formatDataDate, toExternalUrl, toImageSrc } from "@/lib/commercialData";
 
@@ -135,7 +135,7 @@ export default async function HotelDetailsPage({
         <div className="relative h-64 w-full overflow-hidden sm:h-[360px]">
 
           {toImageSrc(hotel.image_url) ? (
-            <HeroBackdrop className="absolute inset-0">
+            <ImageMaskReveal className="absolute inset-0">
               <Image
                 src={toImageSrc(hotel.image_url)!}
                 alt={hotel.hotel_name}
@@ -144,7 +144,7 @@ export default async function HotelDetailsPage({
                 sizes="(max-width: 1500px) 100vw, 1500px"
                 className="object-cover"
               />
-            </HeroBackdrop>
+            </ImageMaskReveal>
           ) : (
             <div className="flex h-full w-full items-center justify-center bg-slate-100 text-slate-400">
               No hotel image available
