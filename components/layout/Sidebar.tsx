@@ -4,7 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, Landmark } from "lucide-react";
+import { m } from "motion/react";
 import { menuItems } from "@/components/layout/navigation";
+import { LUXURY_EASE } from "@/components/motion/MotionPrimitives";
 
 export default function Sidebar() {
   const pathname = usePathname();
@@ -144,26 +146,34 @@ export default function Sidebar() {
                 href={item.href}
                 title={!expanded ? item.label : undefined}
                 aria-current={isActive ? "page" : undefined}
-                className={`group flex items-center rounded-xl transition-colors duration-150 ${
+                className={`group relative flex items-center rounded-xl transition-colors duration-150 ${
                   expanded
                     ? "gap-4 px-4 py-3"
                     : "justify-center px-3 py-3.5"
                 } ${
                   isActive
-                    ? "bg-[#8b682b] text-white shadow-sm"
+                    ? "text-white"
                     : "text-[#e2e8f0] hover:bg-white/10 hover:text-white"
                 }`}
               >
-                <Icon className="h-5 w-5 shrink-0" />
+                {isActive && (
+                  <m.span
+                    layoutId="sidebar-active-pill"
+                    transition={{ duration: 0.25, ease: LUXURY_EASE }}
+                    className="absolute inset-0 -z-10 rounded-xl bg-[#8b682b] shadow-sm"
+                    aria-hidden="true"
+                  />
+                )}
+                <Icon className="relative z-10 h-5 w-5 shrink-0 transition-transform duration-150 group-hover:scale-105" />
 
                 {expanded && (
-                  <div className="min-w-0 whitespace-nowrap">
+                  <div className="relative z-10 min-w-0 whitespace-nowrap">
                     <div className="text-[15px] font-medium">
                       {item.label}
                     </div>
 
                     {item.description && (
-                      <div className={`mt-0.5 text-xs ${isActive ? "text-white" : "text-[#b8c2cf]"}`}>
+                      <div className={`mt-0.5 text-xs ${isActive ? "text-white/90" : "text-[#b8c2cf]"}`}>
                         {item.description}
                       </div>
                     )}

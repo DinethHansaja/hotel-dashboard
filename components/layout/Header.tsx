@@ -49,7 +49,7 @@ export default function Header() {
   }
 
   return (
-    <header className="relative z-40 shrink-0 border-b border-slate-200 bg-white">
+    <header className="relative z-40 shrink-0 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
       <div className="flex h-[76px] items-center gap-2 px-3 sm:gap-3 sm:px-4 md:gap-4 md:px-8">
         <button
           type="button"

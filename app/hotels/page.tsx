@@ -10,9 +10,9 @@ import {
 } from "lucide-react";
 import SaveHotelButton from "@/components/hotels/SaveHotelButton";
 import RetryHotelsButton from "@/components/hotels/RetryHotelsButton";
-import Breadcrumbs from "@/components/layout/Breadcrumbs";
+import PageHero from "@/components/layout/PageHero";
 import { toExternalUrl, toImageSrc } from "@/lib/commercialData";
-import { HeroContentItem, StaggerGrid, StaggerItem } from "@/components/motion/MotionPrimitives";
+import { StaggerGrid, StaggerItem } from "@/components/motion/MotionPrimitives";
 
 export const revalidate = 300;
 
@@ -46,37 +46,22 @@ export default async function HotelsPage() {
 
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
-      {/* =========================
-          PAGE HEADER
-      ========================== */}
-      <section className="border-b border-slate-200 bg-white">
-        <HeroContentItem className="mx-auto max-w-[1500px] px-6 py-10 md:px-8">
-          <Breadcrumbs items={[{ label: "Hotels" }]} />
-          <p className="text-sm font-semibold text-[#8b682b]">
-            Colombo Hotels
-          </p>
-
-          <h1 className="page-title mt-2">
-            Explore Hotels
-          </h1>
-
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-500 md:text-base">
-            Explore hotels, restaurants and buffet dining
-            experiences across Colombo.
-          </p>
-
-          {/* Hotel Count */}
-          <div className="mt-5 inline-flex items-center rounded-xl border border-slate-200 bg-slate-50 px-4 py-2">
-            <span className="text-lg font-bold text-slate-900">
+      <PageHero
+        breadcrumbs={[{ label: "Hotels" }]}
+        eyebrow="Colombo Hotels"
+        title="Explore Hotels"
+        description="Explore hotels, signature restaurants and buffet dining experiences across Colombo."
+        rightSlot={
+          <div className="inline-flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5">
+            <span className="text-lg font-bold tabular-nums text-slate-900">
               {hotels?.length ?? 0}
             </span>
-
-            <span className="ml-2 text-sm text-slate-500">
+            <span className="text-sm text-slate-500">
               hotels available
             </span>
           </div>
-        </HeroContentItem>
-      </section>
+        }
+      />
 
       {/* =========================
           HOTEL GRID

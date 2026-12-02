@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo, useState } from "react";
 
 import {
@@ -18,7 +19,8 @@ import {
 
 import { supabase } from "@/lib/supabase";
 import WriteReviewModal from "@/components/reviews/WriteReviewModal";
-import { toExternalUrl } from "@/lib/commercialData";
+import { toExternalUrl, toImageSrc } from "@/lib/commercialData";
+import { HeroContentItem } from "@/components/motion/MotionPrimitives";
 
 export type ReviewHotel = {
   hotel_id?: number | string;
@@ -293,7 +295,7 @@ export default function ReviewsClient({
           <div className="absolute -bottom-40 left-1/3 h-96 w-96 rounded-full bg-blue-500/10 blur-3xl" />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-20">
+        <HeroContentItem className="relative mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-20">
           <div className="max-w-3xl">
 
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#c79a45]/30 bg-[#c79a45]/10 px-4 py-2 text-sm font-medium text-[#c79a45]">
@@ -345,7 +347,7 @@ export default function ReviewsClient({
               )}
             </div>
           </div>
-        </div>
+        </HeroContentItem>
       </section>
 
       {/* ==================================================
@@ -697,25 +699,20 @@ export default function ReviewsClient({
 
                       {/* IMAGE */}
 
-                      <div className="relative h-56 overflow-hidden">
+                      <div className="relative h-56 overflow-hidden bg-slate-100">
 
-                        <img
+                        <Image
                           src={
-                            hotel.image_url ||
+                            toImageSrc(hotel.image_url) ||
                             FALLBACK_IMAGE
                           }
                           alt={
                             hotel.hotel_name ||
                             "Colombo hotel"
                           }
-                          className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                          loading="lazy"
-                          decoding="async"
-                          onError={(event) => {
-                            if (event.currentTarget.dataset.fallbackApplied) return;
-                            event.currentTarget.dataset.fallbackApplied = "true";
-                            event.currentTarget.src = FALLBACK_IMAGE;
-                          }}
+                          fill
+                          sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                          className="object-cover transition duration-700 group-hover:scale-105"
                         />
 
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />

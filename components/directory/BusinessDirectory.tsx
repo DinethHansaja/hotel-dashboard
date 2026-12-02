@@ -16,10 +16,10 @@ import {
   Utensils,
 } from "lucide-react";
 import BusinessMap from "@/components/directory/BusinessMap";
-import Breadcrumbs from "@/components/layout/Breadcrumbs";
+import PageHero from "@/components/layout/PageHero";
 import type { DirectoryBusiness } from "@/types/database";
 import { formatDataDate, toExternalUrl, toImageSrc } from "@/lib/commercialData";
-import { HeroContentItem, Reveal, SmoothSwap, StaggerGrid, StaggerItem } from "@/components/motion/MotionPrimitives";
+import { Reveal, SmoothSwap, StaggerGrid, StaggerItem } from "@/components/motion/MotionPrimitives";
 
 export type { DirectoryBusiness };
 
@@ -71,8 +71,12 @@ function BusinessCard({
   const hasContact = Boolean(business.telephone || business.email || websiteUrl);
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-xl">
-      <div className="relative aspect-[16/9] shrink-0 overflow-hidden bg-slate-100">
+    <article
+      className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white surface-card card-interactive shadow-sm ${
+        kind === "cafe" ? "border-t-2 border-t-[#c79a45]/60" : ""
+      }`}
+    >
+      <div className={`relative shrink-0 overflow-hidden bg-slate-100 ${kind === "cafe" ? "aspect-[4/3]" : "aspect-[16/9]"}`}>
         {toImageSrc(business.imageUrl) ? (
           <Image
             src={toImageSrc(business.imageUrl)!}
@@ -312,31 +316,23 @@ export default function BusinessDirectory({
 
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
-      <div className="page-container p-5 md:p-8">
-        <HeroContentItem className="mb-7">
-          <Breadcrumbs items={[{ label: title }]} />
-
-          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-            <div>
-              <h1 className="page-title">
-                {title}
-              </h1>
-
-              <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-500 md:text-base">
-                Discover Colombo’s {singular}s. Explore locations, specialties,
-                ratings, and contact details.
-              </p>
-            </div>
-
-            <div className="rounded-xl bg-white px-4 py-3 text-sm shadow-sm ring-1 ring-slate-200">
-              <span className="font-semibold text-slate-900">
-                {filteredBusinesses.length}
-              </span>{" "}
-              {singular}
-              {filteredBusinesses.length === 1 ? "" : "s"} available
-            </div>
+      <PageHero
+        breadcrumbs={[{ label: title }]}
+        eyebrow={kind === "cafe" ? "Colombo Café Culture" : "Colombo Dining"}
+        title={title}
+        description={`Discover Colombo’s ${singular}s. Explore locations, specialties, ratings, and contact details.`}
+        rightSlot={
+          <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm">
+            <span className="font-semibold tabular-nums text-slate-900">
+              {filteredBusinesses.length}
+            </span>{" "}
+            {singular}
+            {filteredBusinesses.length === 1 ? "" : "s"} available
           </div>
-        </HeroContentItem>
+        }
+      />
+
+      <div className="page-container p-5 md:p-8">
 
         <section
           aria-label={title + " search and filters"}

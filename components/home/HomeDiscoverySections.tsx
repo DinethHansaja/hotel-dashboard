@@ -256,18 +256,32 @@ export function SiteFooter() {
   const links = menuItems.filter((item) => item.href !== "/");
 
   return (
-    <footer className="bg-[#0b1420] px-5 py-8 text-white md:px-8">
-      <div className="mx-auto flex max-w-[1500px] flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <Link href="/" className="editorial-title text-xl hover:text-[#e5d2b1]">Colombo</Link>
-          <p className="mt-1 text-sm text-slate-300">Dining &amp; Events Guide</p>
-          <p className="mt-3 max-w-xl text-xs leading-5 text-slate-400">
-            Prices, opening hours and venue details can change. Please confirm directly with a venue before making plans.
-          </p>
+    <footer className="border-t border-[#c79a45]/25 bg-[#0b1420] px-5 py-12 text-white md:px-8">
+      <div className="mx-auto max-w-[1500px]">
+        <div className="flex flex-col gap-8 border-b border-white/10 pb-8 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#d2a64d]">
+              Colombo Hospitality Directory
+            </p>
+            <Link href="/" className="editorial-title mt-2 inline-block text-2xl text-white transition hover:text-[#e5d2b1]">
+              Colombo Dining &amp; Events Guide
+            </Link>
+            <p className="mt-3 max-w-xl text-xs leading-6 text-slate-400">
+              Curated hotel buffets, restaurants, cafés, and event venues across Colombo. Prices, opening hours and venue details can change; please confirm directly with the venue before visiting.
+            </p>
+          </div>
+          <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-8 gap-y-2.5 text-sm text-slate-300 sm:grid-cols-3 md:grid-cols-4">
+            {links.map((item) => (
+              <Link key={item.href} href={item.href} className="transition hover:text-[#e5d2b1]">
+                {item.label}
+              </Link>
+            ))}
+          </nav>
         </div>
-        <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-300">
-          {links.map((item) => <Link key={item.href} href={item.href} className="hover:text-white">{item.label}</Link>)}
-        </nav>
+        <div className="mt-6 flex flex-col gap-2 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+          <span>Colombo, Sri Lanka</span>
+          <span>Colombo Dining &amp; Events Guide</span>
+        </div>
       </div>
     </footer>
   );

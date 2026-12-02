@@ -10,6 +10,8 @@ import {
   Sun,
 } from "lucide-react";
 import { useThemePreferences, type ThemePreference } from "@/components/layout/ThemeProvider";
+import PageHero from "@/components/layout/PageHero";
+import { Reveal } from "@/components/motion/MotionPrimitives";
 
 const themeChoices: {
   value: ThemePreference;
@@ -42,21 +44,16 @@ export default function SettingsPage() {
     useThemePreferences();
 
   return (
-    <main className="min-h-full bg-slate-50 px-5 py-8 text-slate-900 md:px-8 md:py-10">
-      <div className="mx-auto max-w-5xl">
-        <div className="mb-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#8b682b]">
-            Your experience
-          </p>
-          <h1 className="page-title mt-2">
-            Settings
-          </h1>
-          <p className="mt-3 max-w-2xl text-base leading-7 text-slate-500">
-            Personalize the Colombo Dining &amp; Events Guide to suit your
-            preferences.
-          </p>
-        </div>
+    <main className="min-h-full bg-slate-50 text-slate-900">
+      <PageHero
+        breadcrumbs={[{ label: "Settings" }]}
+        eyebrow="Your experience"
+        title="Settings"
+        description="Personalize the Colombo Dining & Events Guide to suit your preferences."
+      />
 
+      <div className="mx-auto max-w-5xl px-5 py-8 md:px-8 md:py-10">
+        <Reveal>
         <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white surface-card shadow-sm">
           <div className="flex items-start gap-4 border-b border-slate-100 px-6 py-5 md:px-8">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#c79a45]/10 text-[#8b682b]">
@@ -159,6 +156,7 @@ export default function SettingsPage() {
             Reset settings
           </button>
         </section>
+        </Reveal>
       </div>
     </main>
   );

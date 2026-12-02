@@ -6,7 +6,7 @@ import Link from "next/link";
 import { CalendarDays, ExternalLink, Heart, MapPin, Phone, Search } from "lucide-react";
 import { useSavedHotels } from "@/lib/useSavedHotels";
 import { toExternalUrl, toImageSrc } from "@/lib/commercialData";
-import { StaggerGrid, StaggerItem } from "@/components/motion/MotionPrimitives";
+import { HeroContentItem, StaggerGrid, StaggerItem } from "@/components/motion/MotionPrimitives";
 
 export type EventHotel = {
   hotel_id: number;
@@ -41,18 +41,19 @@ export default function EventsDirectory({
 
   return (
     <main className="min-h-screen bg-[#f8f6f1] text-[#0b1420]">
-      <section className="bg-[#0b1420] text-white">
-        <div className="page-container px-5 py-12 md:px-8 md:py-16">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#c79a45]">
+      <section className="relative overflow-hidden border-b border-white/10 bg-[#0b1420] text-white">
+        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#c79a45]/10 blur-3xl" />
+        <HeroContentItem className="page-container relative px-5 py-12 md:px-8 md:py-16">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#d2a64d]">
             Events &amp; Weddings
           </p>
-          <h1 className="editorial-title mt-3 max-w-3xl text-4xl font-bold leading-tight md:text-5xl">
+          <h1 className="editorial-title mt-3 max-w-3xl text-4xl font-semibold leading-tight md:text-5xl">
             Find a Colombo hotel to contact about your event
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-7 text-slate-300">
             Browse hotel contact details and ask each property directly about event spaces, packages, capacity and dates.
           </p>
-          <label className="mt-7 flex max-w-2xl items-center gap-3 rounded-xl bg-white px-4 py-3 text-slate-700">
+          <label className="mt-7 flex max-w-2xl items-center gap-3 rounded-xl border border-white/15 bg-white px-4 py-3 text-slate-700 shadow-lg focus-within:border-[#c79a45] focus-within:ring-2 focus-within:ring-[#c79a45]/25">
             <Search aria-hidden="true" className="h-5 w-5 shrink-0 text-slate-400" />
             <span className="sr-only">Search hotels</span>
             <input
@@ -62,7 +63,7 @@ export default function EventsDirectory({
               className="w-full bg-transparent text-sm outline-none placeholder:text-slate-400"
             />
           </label>
-        </div>
+        </HeroContentItem>
       </section>
       <section className="page-container px-5 py-9 md:px-8">
         <div className="mb-5 flex items-center justify-between gap-4">
